@@ -1,0 +1,11 @@
+﻿AI Chat Bot Prototype
+
+
+Lab-13
+
+
+Built a chatbot that answers different questions from a pdf. It is given a system prompt.
+It uses cloudflare for embeddings,, Groq for generating answers and Pinecone for storing data.
+
+
+Lab-14
