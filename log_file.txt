@@ -9,3 +9,5 @@ It uses cloudflare for embeddings,, Groq for generating answers and Pinecone for
 
 
 Lab-14
+
+shifted the chatbot from the colab notebook to a pyhton file. the chatbot does not answer to unrelated questions or questions that ask it to expose its source.
