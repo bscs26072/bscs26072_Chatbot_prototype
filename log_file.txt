@@ -11,3 +11,6 @@ It uses cloudflare for embeddings,, Groq for generating answers and Pinecone for
 Lab-14
 
 shifted the chatbot from the colab notebook to a pyhton file. the chatbot does not answer to unrelated questions or questions that ask it to expose its source.
+i told antigravity to make a neat, clean and simple frontend in the public folder, separate it into html, css and js files and connect them in main.py.
+then i got it to change the theme to black with red text, and set the starting text to "Talk Mortal" with "What do you desire" fading in underneath in grey.
+after that, i signed up on vercel and deployed the chatbot on vercel.
