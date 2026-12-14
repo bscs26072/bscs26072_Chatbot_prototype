@@ -2,72 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PDF Chatbot</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
-    #chat { border: 1px solid #ccc; height: 400px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
-    .msg { margin: 8px 0; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; }
-    .user { background: #d9ecff; text-align: right; }
-    .bot { background: #f0f0f0; }
-    #row { display: flex; gap: 8px; }
-    #input { flex: 1; padding: 8px; }
-    button { padding: 8px 16px; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h2>PDF Chatbot</h2>
-  <div id="chat"></div>
-  <div id="row">
-    <input id="input" placeholder="Ask a question about the PDF...">
-    <button id="send">Send</button>
-  </div>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">PDF Chatbot</div>
+          <div class="brand-subtitle">Ask questions about your document</div>
+        </div>
+      </div>
+      <button id="new-chat" class="new-chat-btn" type="button" title="Start a new conversation">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        New chat
+      </button>
+    </header>
 
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("input");
-    const button = document.getElementById("send");
+    <section id="chat" class="chat-container" role="log" aria-live="polite" aria-label="Chat messages">
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h2>Talk Mortal</h2>
+        <p class="empty-subtitle">What do you desire</p>
+      </div>
+    </section>
 
-    // One id per page load = one chat. Refreshing the page starts a new chat.
-    const sessionId = crypto.randomUUID();
+    <footer class="composer-wrap">
+      <div class="composer">
+        <textarea
+          id="input"
+          rows="1"
+          placeholder="Ask a question..."
+          aria-label="Message input"
+        ></textarea>
+        <button id="send" type="button" aria-label="Send message" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="hint">Enter to send · Shift + Enter for new line</div>
+    </footer>
+  </main>
 
-    function addMessage(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
-
-    async function send() {
-      const message = input.value.trim();
-      if (!message) return;
-
-      addMessage(message, "user");
-      input.value = "";
-      button.disabled = true;
-      const reply = addMessage("Thinking...", "bot");
-
-      try {
-        const response = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: message, session_id: sessionId })
-        });
-        if (!response.ok) throw new Error("Server error " + response.status);
-        const data = await response.json();
-        reply.textContent = data.answer;
-      } catch (error) {
-        reply.textContent = "Error: " + error.message;
-      }
-
-      button.disabled = false;
-      input.focus();
-    }
-
-    button.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -3,6 +3,7 @@ import os
 import requests
 from dotenv import load_dotenv
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from groq import Groq
 from pinecone import Pinecone
@@ -132,8 +133,6 @@ def chat(request: ChatRequest):
 
     return {"answer": answer}
 # ---------------------------------------------------------------
-# 6. Open the test page at http://127.0.0.1:8000
+# 6. Serve the frontend from the public folder at http://127.0.0.1:8000
 # ---------------------------------------------------------------
-@app.get("/")
-def home():
-    return FileResponse("public/index.html")
+app.mount("/", StaticFiles(directory="public", html=True), name="public")
